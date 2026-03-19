@@ -1,8 +1,18 @@
-FROM python:3.11
+FROM python:3.11-slim
 
-COPY requirements.txt requirements.txt
-RUN pip install -r requirements.txt
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+	&& rm -rf /var/lib/apt/lists/*
 
-RUN apt-get update && apt-get install -y ffmpeg
+WORKDIR /app
 
-WORKDIR /workdir
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+ENV PYTHONUNBUFFERED=1
+
+RUN mkdir -p /app/comfig /app/downloads
+
+ENTRYPOINT ["python", "PixivUtil2.py"]
+

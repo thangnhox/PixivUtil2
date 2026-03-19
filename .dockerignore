@@ -1,0 +1,16 @@
+# Ignore local environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Ignore large data/temp files
+test_data/
+downloads/
+*.log
+.git/
+
+# Ignore Docker-specific files
+Dockerfile
+.dockerignore
+uv.lock
